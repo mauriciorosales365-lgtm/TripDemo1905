@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Trips</title></head>
+<body>
+<h1>Listado de Trips</h1>
+<a th:href="@{/trips/create}">Nuevo Trip</a>
+<table border="1">
+<tr><th>ID</th><th>Destino</th><th>Precio</th><th>Categoria</th><th>Acciones</th></tr>
+<tr th:each="t : ${trips}">
+<td th:text="${t.id}"></td>
+<td th:text="${t.destino}"></td>
+<td th:text="${t.precio}"></td>
+<td th:text="${t.categoria != null ? t.categoria.nombre : 'Sin categoría'}"></td>
+<td>
+<a th:href="@{/trips/edit/{id}(id=${t.id})}">Editar</a>
+<a th:href="@{/trips/delete/{id}(id=${t.id})}">Eliminar</a>
+</td>
+</tr>
+</table>
+</body>
+</html>
